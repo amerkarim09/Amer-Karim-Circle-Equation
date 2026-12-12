@@ -38,8 +38,8 @@ footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
     <div><label for="D">معامل x (D)</label><input id="D" value="-4"></div>
     <div><label for="E">معامل y (E)</label><input id="E" value="-6"></div>
     <div><label for="F">الحد الثابت (F)</label><input id="F" value="9"></div>
-    <div><label for="px">x للنقطة</label><input id="px" value="3"></div>
-    <div><label for="py">y للنقطة</label><input id="py" value="4"></div>
+    <div><label for="px">x للنقطة</label><input id="px" value="4"></div>
+    <div><label for="py">y للنقطة</label><input id="py" value="3"></div>
   </div>
   <button onclick="runCircle()">احسب</button>
   <div id="circleout"></div>
@@ -96,8 +96,12 @@ function runLine(){
       for(var i=0;i<r.points.length;i++) html+='<tr><td class="num">'+(i+1)+'</td><td class="num">'+f(r.points[i].x)+'</td><td class="num">'+f(r.points[i].y)+'</td></tr>';
       html+='</table>';
     }
-    var t=CircleEquation.tangentAt(c,num('px'),num('py'));
-    html+= t.vertical ? '<p class="hint">المماس عند النقطة المدخلة رأسي عند <span class="ltr">x = '+f(t.x)+'</span></p>' : '<p class="hint">المماس عند النقطة المدخلة ميله <span class="ltr">'+f(t.slope)+'</span> وجزؤه المقطوع <span class="ltr">'+f(t.intercept)+'</span></p>';
+    try{
+      var t=CircleEquation.tangentAt(c,num('px'),num('py'));
+      html+= t.vertical ? '<p class="hint">المماس عند النقطة المدخلة رأسي عند <span class="ltr">x = '+f(t.x)+'</span></p>' : '<p class="hint">المماس عند النقطة المدخلة ميله <span class="ltr">'+f(t.slope)+'</span> وجزؤه المقطوع <span class="ltr">'+f(t.intercept)+'</span></p>';
+    }catch(err){
+      html+='<p class="hint">'+err.message+'</p>';
+    }
     document.getElementById('lineout').innerHTML=html;
   }catch(e){fail('lineout',e);}
 }
